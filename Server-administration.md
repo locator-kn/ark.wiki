@@ -23,7 +23,7 @@ Folgende Schritte sind notwendig um die Applikation laufen zu lassen:
    - Starten: ```pm2 start index.js -i 0 --name ark``` (startet die applikation unter dem namen ark mit maximalen kernen)
 
 ## Backup der Datenbank
-Es wird jede Nacht um 0 Uhr ein Backup der Datenbank gemacht. Dabei wird wie folgt gesichert:
+Es wird immer um Eine Minute nach Mitternacht ein Backup der Datenbank gemacht. Dabei wird wie folgt gesichert:
  - Die Couchdb Datei wird kopiert und mit einem aktuellen Datum versehen abgespeichert. (Unter ```/home/couchBackUpFolder```
  - Die Datenbank *app* wird innerhalb von couchdb zu der Datenbank *backup* repliziert.
  - Alle Dateien die älter sind als 30 Tage werden gelöscht
