@@ -21,3 +21,11 @@ Folgende Schritte sind notwendig um die Applikation laufen zu lassen:
  - Die Applikation wird über **PM2** gesteuert. (https://github.com/Unitech/pm2) 
    - Beenden: ```pm2 kill```
    - Starten: ```pm2 start index.js -i 0 --name ark``` (startet die applikation unter dem namen ark mit maximalen kernen)
+
+## Backup der Datenbank
+Es wird jede Nacht um 0 Uhr ein Backup der Datenbank gemacht. Dabei wird wie folgt gesichert:
+ - Die Couchdb Datei wird kopiert und mit einem aktuellen Datum versehen abgespeichert. (Unter ```/home/couchBackUpFolder```
+ - Die Datenbank *app* wird innerhalb von couchdb zu der Datenbank *backup* repliziert.
+ - Alle Dateien die älter sind als 30 Tage werden gelöscht
+
+Das Script liegt unter ```/home/couchdbUtility/``` und wird per cronjobs jede Nacht gestartet. Einzusehen mit ```crontabs -l```. Dabei wird der output in das folgendes logfile geschrieben ```/home/couchBackUpFolder/logfile```
