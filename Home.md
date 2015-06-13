@@ -11,14 +11,14 @@ Als Paketmanager wird [npm](https://www.npmjs.com/) (Node Packet Manager) verwen
 Das Server-Framework welches uns die Infrastruktur anbietet und mit welcher wir entwickeln ist [hapijs](http://hapijs.com/). Dieses Framework erlaubt eine einfache Implementierung des Applikationsservers auf Basis von  **Plugins**. Dabei können alle Funktionalitäten des Servers einfach in andere Module ausgelagert werden und vor dem Serverstart eingebunden werden. Dies hat den Vorteil, dass der tatsächliche Server-Code sehr schlank und übersichtlich ist. Folgender Code veranschaulicht das:
 ```js
 // index.js
-Hapi = require('hapi'); // framework importieren
+Hapi = require('hapi'); // Framework importieren
 
-// Plugins
+// Plugins importieren
 DatenbankPlugin = require('datenbank-plugin');
 Plugin1 = require('plugin1);
 Plugin2 = require('plugin2);
 
-server = new Hapi.Server(); // neue Instanz erzeugen
+server = new Hapi.Server(); // neue Server Instanz erzeugen
 
 server.register([DatenbankPlugin, Plugin1, Plugin2]); // Plugins einbinden
 
