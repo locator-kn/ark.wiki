@@ -29,3 +29,9 @@ Es wird immer um Eine Minute nach Mitternacht ein Backup der Datenbank gemacht. 
  - Alle Dateien die älter sind als 30 Tage werden gelöscht
 
 Das Script liegt unter ```/home/couchdbUtility/``` und wird per cronjobs jede Nacht gestartet. Einzusehen mit ```crontabs -l```. Dabei wird der output in das folgendes logfile geschrieben ```/home/couchBackUpFolder/logfile```
+
+## Restore Datenbank
+Es gibt zwei Möglichkeiten die Datenbank aus einem Backup wiederherzustellen.
+
+ 1. Über die Grafische Oberfläche mittels des Replicators
+ 2. Kopieren der Backup Datei auf dem Server in den Couchdb Ordner
