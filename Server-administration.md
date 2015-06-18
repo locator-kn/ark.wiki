@@ -10,6 +10,21 @@ Eingeloggt wird über SSH (z.b. putty) mit unserem username und passwort
  - Log Files sind unter ```/var/log/couchdb```
  - Die Datenbank an sich liegt in ```/var/lib/couchdb/[DATENBANKNAME].couch```
 
+
+### Configuration
+
+**Server stop**: *"ps -U couchdb -o pid= | xargs kill -9"* -> because "sudo /etc/init.d/couchdb stop" stop doesn't work!
+
+**Changes**: *"etc/couchdb/local.ini"* -> change **bind_address = 0.0.0.0** instead of 127.0.0.1
+
+**Server start**: *"sudo /etc/init.d/couchdb start"*
+
+### load input from other database in local db
+
+```
+ curl -H 'Content-Type: application/json' -X POST http://localhost:5984/_replicate -d ' {"source": "http://locator.in.htwg-konstanz.de:5984/app", "target": "http://localhost:5984/app", "create_target": true, "continuous": true} '
+```
+
 ## Locator Applikation
 Die Applikation liegt unter ```/home/locator/ark/```
 
