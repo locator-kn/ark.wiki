@@ -26,3 +26,12 @@ server.start() // Server starten
 ```
 
 Mehr ist im Grunde nicht notwendig. In unserem Fall besteht der Server aus dieser einen [Datei](https://github.com/locator-kn/ark/blob/master/src/main.ts). Es wurden noch ein paar Funktionalitäten hinzugefügt, die das Entwickeln vereinfachen, z.B. blipp oder swagger
+
+
+#### Plugins
+Jede Funktionalität ist nach logischen Gründen in hapi-Plugins (npm-module) ausgelagert. Jedes dieser Plugins besitzt den Namespräfix **ark-**. So ist zum Beispiel [ark-user](https://github.com/locator-kn/ark-user) verantwortlich für alle Http-Routen die den User betreffen. Um ein neues Plugin zu erstellen benutzt man am besten den von uns geschriebenen Genarator und folgt dieser [Anleitung](https://github.com/locator-kn/ark/wiki/Create-plug-in)
+
+#### Datenbank
+Wir benutzen in diesem Projekt die NoSQL-Datenbank [couchdb](http://couchdb.apache.org/). Die Datenbank läuft auf einem Server in der HTWG und kann dort konfiguriert und maintained werden (siehe [Server-Administration](https://github.com/locator-kn/ark/wiki/Server-administration))
+
+Der Zugriff auf die Datenbank erfolgt in einem (wie sollte es auch sonst anders sein) separaten Plugin: [ark-database](https://github.com/locator-kn/ark-database). Dabei wird die Nodejs Bibliothek [cradle](https://github.com/flatiron/cradle) benutzt um mit der Datenbank auf einfache weise zu kommunizieren.
