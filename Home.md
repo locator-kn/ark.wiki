@@ -34,4 +34,4 @@ Jede Funktionalität ist nach logischen Gründen in hapi-Plugins (npm-module) au
 #### Datenbank
 Wir benutzen in diesem Projekt die NoSQL-Datenbank [couchdb](http://couchdb.apache.org/). Die Datenbank läuft auf einem Server in der HTWG und kann dort konfiguriert und maintained werden (siehe [Server-Administration](https://github.com/locator-kn/ark/wiki/Server-administration))
 
-Der Zugriff auf die Datenbank erfolgt in einem (wie sollte es auch sonst anders sein) separaten Plugin: [ark-database](https://github.com/locator-kn/ark-database). Dabei wird die Nodejs Bibliothek [cradle](https://github.com/flatiron/cradle) benutzt um mit der Datenbank auf einfache weise zu kommunizieren.
+Der Zugriff auf die Datenbank erfolgt in einem (wie sollte es auch sonst anders sein) separaten Plugin: [ark-database](https://github.com/locator-kn/ark-database), welches beim Server registriert wird und so allen anderen Plugins zur Verfügung gestellt wird. Dabei wird die Nodejs Bibliothek [cradle](https://github.com/flatiron/cradle) benutzt um mit der Datenbank auf einfache weise zu kommunizieren. (Es gibt jedoch Bestrebungen auf [nano](https://github.com/dscape/nano) umzusteigen)
