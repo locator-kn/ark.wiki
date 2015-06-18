@@ -25,4 +25,4 @@ server.register([DatenbankPlugin, Plugin1, Plugin2]); // Plugins einbinden
 server.start() // Server starten
 ```
 
-Mehr ist im Grunde nicht notwendig. 
+Mehr ist im Grunde nicht notwendig. In unserem Fall besteht der Server aus dieser einen [Datei](https://github.com/locator-kn/ark/blob/master/src/main.ts). Es wurden noch ein paar Funktionalitäten hinzugefügt, die das Entwickeln vereinfachen, z.B. blipp oder swagger
